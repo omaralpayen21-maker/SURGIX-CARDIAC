@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>SURGIX Cardiac</title>
+<style>
+:root{--bg:#050912;--panel:#0b1420;--line:#223246;--cyan:#39d9ff;--green:#45e6a6;--red:#ff5f72;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#13283d,#050912 55%);color:#eef7ff;font-family:Arial,Tahoma,sans-serif}
+header{height:70px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#07101ae8;position:sticky;top:0;z-index:4}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px}.logo i{color:var(--cyan);font-style:normal}.stats{display:flex;gap:7px}.pill{background:#101d2b;border:1px solid #26394e;border-radius:11px;padding:8px 10px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:18px}.hero small{color:var(--cyan);letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,46px);margin:5px 0}.hero p{color:#91a5bb;margin-top:0}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:14px}.card{background:linear-gradient(145deg,#0c1622,#08101a);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0008}.or{min-height:530px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle,#243c4c 0,#0e1c29 30%,#060b12 70%)}
+.monitor{position:absolute;top:14px;left:14px;width:200px;padding:10px;background:#050c13e8;border:1px solid #29465a;border-radius:12px;font:12px monospace;color:#72f3bd}.ecg{font-size:22px;color:#4ee8b0;margin-top:5px;animation:pulse .8s infinite}@keyframes pulse{50%{opacity:.45}}
+.heart{font-size:180px;filter:drop-shadow(0 0 25px #ff506655);animation:beat 1s infinite}.table{position:absolute;bottom:0;left:10%;right:10%;height:70px;background:#162331;border:1px solid #2a4054;border-radius:30px 30px 0 0}
+.tools{position:absolute;bottom:15px;left:15px;right:15px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.tool{background:#0b1723dd;color:#eaf5ff;border:1px solid #294055;border-radius:11px;padding:10px;cursor:pointer}.tool:active{transform:scale(.97)}.tool.good{border-color:var(--cyan);box-shadow:0 0 15px #39d9ff22}
+.side{display:grid;gap:12px;align-content:start}.box{padding:15px}.box h3{margin:0 0 10px}.case{line-height:1.65;color:#b7c8da}.step{padding:10px;border:1px solid #1e2d40;border-radius:11px;margin:7px 0;color:#8fa4ba}.step.active{background:#0c2935;border-color:#2d7187;color:#fff}.step.done{border-color:#245b49;color:#79eab9}.primary{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#21c5e9,#277cff);color:#fff;font-weight:900}.feedback{min-height:72px;line-height:1.55;color:#c6d5e4}.bar{height:8px;background:#162333;border-radius:10px;overflow:hidden}.fill{height:100%;width:35%;background:linear-gradient(90deg,var(--green),var(--cyan));transition:.35s}
+.modal{display:none;position:fixed;inset:0;background:#02050bd9;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal>div{width:min(650px,100%);background:#0c1622;border:1px solid #29445a;border-radius:18px;padding:20px}.choice{display:block;width:100%;margin:7px 0;padding:12px;text-align:right;background:#101d2a;color:#fff;border:1px solid #2a4054;border-radius:11px}.choice:hover{border-color:var(--cyan)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.or{min-height:470px}.heart{font-size:135px}.stats .pill:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">SURG<i>IX</i> <span style="font-size:11px;color:#8da1b6">CARDIAC</span></div><div class="stats"><div class="pill">XP <b id="xp">0</b></div><div class="pill">❤️ <b id="vital">98</b>%</div><div class="pill">⏱ <b id="timer">150</b></div></div></header>
+<main>
+<div class="hero"><small>CARDIOTHORACIC SURGERY • SIMULATION</small><h1>عملية قلب تحت الضغط</h1><p>تعلّم التفكير الجراحي من خلال قرارات تفاعلية. المحاكاة تعليمية وليست تدريبًا سريريًا.</p></div>
+<div class="grid">
+<section class="card or">
+<div class="monitor">OR-12 // MONITOR<br>HR <span id="hr">78</span> bpm · SpO₂ 97%<div class="ecg">⌁⌁╱╲⌁╱╲⌁⌁</div></div>
+<div class="heart">🫀</div><div class="table"></div>
+<div class="tools">
+<button class="tool" onclick="act('inspect',this)">🔎 فحص</button>
+<button class="tool" onclick="act('stern',this)">🩻 فتح الحقل</button>
+<button class="tool" onclick="act('bypass',this)">🔄 جهاز القلب والرئة</button>
+<button class="tool" onclick="act('clamp',this)">🔗 السيطرة</button>
+<button class="tool" onclick="act('close',this)">🪡 إغلاق</button>
+</div>
+</section>
+<aside class="side">
+<div class="card box"><h3>CASE 01 · جراحة قلب</h3><div class="case">مريض بالغ يعاني من أعراض متوافقة مع مرض شريان تاجي. مهمتك إدارة تسلسل المحاكاة واتخاذ قرارات آمنة قبل كل خطوة.</div></div>
+<div class="card box"><h3>مسار العملية <span id="count" style="float:left">0/5</span></h3>
+<div class="step active" id="s0">1 · تقييم الحالة والتشريح</div><div class="step" id="s1">2 · تجهيز الحقل</div><div class="step" id="s2">3 · دعم الدورة الدموية</div><div class="step" id="s3">4 · السيطرة والمراجعة</div><div class="step" id="s4">5 · الإغلاق</div></div>
+<div class="card box"><h3>التقييم</h3><div class="bar"><div class="fill" id="fill"></div></div><p class="feedback" id="feedback">ابدأ بالفحص. لا تتسرع في اختيار الأداة.</p><button class="primary" id="finish" disabled onclick="finish()">إنهاء الحالة</button></div>
+</aside></div></main>
+<div class="modal" id="modal"><div><h2>🧠 قرار مهم</h2><p id="q" style="color:#b9cadb;line-height:1.6"></p><div id="choices"></div></div></div>
+<script>
+let step=0,xp=0,vital=98,time=150,timer;
+const $=id=>document.getElementById(id);
+function tick(){timer=setInterval(()=>{if(time>0){time--;$('timer').textContent=time}else clearInterval(timer)},1000)}tick();
+function toast(msg){$('feedback').innerHTML=msg}
+function advance(n,msg){xp+=n;step++;$('xp').textContent=xp;$('count').textContent=step+'/5';for(let i=0;i<5;i++){$('s'+i).classList.toggle('active',i===step);if(i<step)$('s'+i).classList.add('done')}$('fill').style.width=(step*20+5)+'%';toast(msg+'<br><b style="color:#45e6a6">+'+n+' XP</b>');if(step===5)$('finish').disabled=false}
+function act(type,b){
+ document.querySelectorAll('.tool').forEach(x=>x.classList.remove('good'));b.classList.add('good');
+ if(type==='inspect'&&step===0)return advance(15,'ممتاز: التقييم والتخطيط قبل التدخل يقللان القرارات العشوائية.');
+ if(type==='stern'&&step===1)return advance(18,'تم تجهيز الحقل في تسلسل المحاكاة.');
+ if(type==='bypass'&&step===2)return decision();
+ if(type==='clamp'&&step===3)return advance(20,'تمت مراجعة السيطرة في المحاكاة.');
+ if(type==='close'&&step===4)return advance(25,'إغلاق الحالة مكتمل. راجع الملاحظات التعليمية بعد العملية.');
+ vital=Math.max(60,vital-4);$('vital').textContent=vital;toast('⚠️ هذه الخطوة ليست مناسبة الآن. راجع تسلسل العملية.')}
+function decision(){ $('q').textContent='في هذه المحاكاة، قبل التعامل مع القلب المفتوح، ما الهدف التعليمي الأساسي من دعم الدورة الدموية؟';$('choices').innerHTML=`<button class="choice" onclick="choose(1)">الحفاظ على التروية والأكسجة أثناء مرحلة المحاكاة</button><button class="choice" onclick="choose(0)">تجاهل العلامات الحيوية والتركيز على السرعة</button><button class="choice" onclick="choose(0)">البدء بأي خطوة دون خطة</button>`;$('modal').classList.add('show')}
+function choose(ok){$('modal').classList.remove('show');if(ok)advance(24,'قرار صحيح تعليميًا: متابعة التروية والأكسجة جزء أساسي من التفكير أثناء جراحات القلب.');else{vital-=10;$('vital').textContent=vital;toast('❌ قرار غير آمن. في الواقع السريري تعتمد الخطوات على فريق القلب والتخدير والبروتوكولات.')}} 
+function finish(){xp+=30;$('xp').textContent=xp;$('finish').disabled=true;toast('<b style="color:#45e6a6">CASE CLEARED ✓</b><br>ممتاز! اكتسبت أساسيات التسلسل الجراحي في هذه المحاكاة.');}
+</script>
+</body></html>
